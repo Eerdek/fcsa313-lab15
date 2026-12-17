@@ -110,4 +110,12 @@ class CalculatorTest {
         assertEquals(0.0, calc.percentOf(5, 0), 1e-9);
         assertEquals(0.0, calc.percentOf(0, 0), 1e-9);
     }
+
+    @Test
+    @DisplayName("percentOf: int хязгаарын утгад overflow гарахгүй")
+    void percentOfAtIntBoundaryHasNoOverflow() {
+        assertEquals(100.0, calc.percentOf(Integer.MAX_VALUE, Integer.MAX_VALUE), 1e-9);
+        assertEquals(Integer.MAX_VALUE * 100.0, calc.percentOf(Integer.MAX_VALUE, 1), 1e-3);
+        assertEquals(Integer.MIN_VALUE * -100.0, calc.percentOf(Integer.MIN_VALUE, -1), 1e-3);
+    }
 }
