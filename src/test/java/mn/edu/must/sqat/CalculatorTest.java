@@ -74,4 +74,25 @@ class CalculatorTest {
                 () -> calc.divide(5, 0));
         assertEquals("0-д хуваах боломжгүй", ex.getMessage());
     }
+
+    @Test
+    @DisplayName("multiply: int хязгаарт багтах утга")
+    void multiplyAtIntBoundary() {
+        assertEquals(Integer.MAX_VALUE, calc.multiply(Integer.MAX_VALUE, 1));
+        assertEquals(Integer.MIN_VALUE, calc.multiply(Integer.MIN_VALUE, 1));
+    }
+
+    @Test
+    @DisplayName("multiply: overflow -> ArithmeticException")
+    void multiplyOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MAX_VALUE, 2));
+        assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MIN_VALUE, -1));
+    }
+
+    @Test
+    @DisplayName("divide: MIN_VALUE / -1 -> ArithmeticException")
+    void divideMinValueByMinusOneThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MIN_VALUE, -1));
+        assertEquals(Integer.MAX_VALUE, calc.divide(-Integer.MAX_VALUE, -1));
+    }
 }
