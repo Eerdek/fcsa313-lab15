@@ -43,8 +43,15 @@ public final class Calculator {
         return a / b;
     }
 
-    public double Percent_Of(int a, int b) {
-        if (b == 0) return 0;
-        return a*100.0/b;
+    /**
+     * a нь b-ийн хэдэн хувь болохыг буцаана.
+     *
+     * @return a * 100 / b, b == 0 үед 0
+     */
+    public double percentOf(int a, int b) {
+        if (b == 0) {
+            return 0;
+        }
+        return a * 100.0 / b;
     }
 }
